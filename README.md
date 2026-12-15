@@ -8,6 +8,8 @@ The final screen reveals the designs, your choices, and separate scores for comp
 
 ## Private reports
 
+Open `/admin` on the ballot Worker with HTTP Basic username `admin` and the private Worker secret `ADMIN_KEY`. Use a private browser window and close it when done to clear cached credentials. The CSV and report both require authentication. Never put credentials in links or the public repository. Rotate the password using `wrangler secret put ADMIN_KEY`. Run `node analytics.test.mjs` with Node 24 to check the report against synthetic SQLite data.
+
 In Cloudflare D1, open `design-picks-results` and run `SELECT * FROM daily;` or `SELECT * FROM by_question;` in Console. Daily percentages include ties. The public Worker accepts submissions only. `schema.sql` defines the private views; `ballots.mjs` and `wrangler.toml` deploy separately from Pages. Change the endpoint version and stored version when changing the questions.
 
 ## Run locally
@@ -16,7 +18,9 @@ Open `docs/index.html` directly in a browser. All artwork, prompts, styling and 
 
 ## Method (spoilers)
 
-Each pair used the same creative brief and two passes per design: generation and a separate review. One workflow used default Astra; the other used Astra with a design skill and reference library. Review instructions and context size differed. The five full screens were selected for visual differences, not sampled randomly. This is a preference exercise, not a performance benchmark.
+Round `duo-v2-01` uses ten new briefs, five components and five full screens. Each pair used two separate Astra sessions with the same creative brief, a draft and a self-review. One used default Astra; the other used UI Design Intelligence 2.0 at normal task depth. Sessions shared a filesystem, not conversation history. Four agents reported initial directory listings; none reported viewing competing designs. Time and context were not matched. This measures preference, not task performance.
+
+The current questionnaire submits to `/v2`. Older tabs still submit to `/v1` as `mixed-v1`. The private dashboard defaults to the current round; choose Original round to view or export historical results. Never combine results across these different prompts.
 
 On each page load each workflow appears five times on the left, split two and three across the two categories. Restart keeps the current order. The key is embedded in the page, so avoid reading the source before voting. The private reference library is not included.
 

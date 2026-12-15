@@ -1,3 +1,5 @@
+import { analytics, current } from './analytics.mjs';
+
 const origin = 'https://doctorjdwt.github.io';
 const headers = {
   'Access-Control-Allow-Origin': origin,
@@ -9,7 +11,10 @@ const headers = {
 export default {
   async fetch(request, env) {
     const reply = status => new Response(null, {status, headers});
-    if (new URL(request.url).pathname !== '/v1') return reply(404);
+    const path = new URL(request.url).pathname;
+    if (path === '/admin' || path === '/admin.csv') return analytics(request, env);
+    if (path !== '/v1' && path !== '/v2') return reply(404);
+    const version = path === '/v2' ? current : 'mixed-v1';
     if (request.headers.get('Origin') !== origin) return reply(403);
     if (request.method === 'OPTIONS') return reply(204);
     if (request.method !== 'POST') return reply(405);
@@ -22,8 +27,8 @@ export default {
     if (!payload || typeof payload.id !== 'string' || typeof payload.votes !== 'string' ||
         !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(payload.id) ||
         !/^[DST]{10}$/.test(payload.votes)) return reply(400);
-    await env.DB.prepare(`INSERT INTO ballots(id,version,votes) VALUES (?, 'mixed-v1', ?) ON CONFLICT(id) DO NOTHING`)
-      .bind(payload.id, payload.votes).run();
+    await env.DB.prepare(`INSERT INTO ballots(id,version,votes) VALUES (?, ?, ?) ON CONFLICT(id) DO NOTHING`)
+      .bind(payload.id, version, payload.votes).run();
     return reply(204);
   }
 };
