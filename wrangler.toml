@@ -1,0 +1,15 @@
+name = 'design-picks-ballots'
+main = 'ballots.mjs'
+compatibility_date = '2026-05-01'
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = 'DB'
+database_name = 'design-picks-results'
+database_id = 'a697d8ad-da8c-4671-86f0-9768035afc78'
+
+[[ratelimits]]
+name = 'LIMIT'
+namespace_id = '78409'
+simple = { limit = 30, period = 60 }
