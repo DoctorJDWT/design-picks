@@ -23,10 +23,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
  }
  show();
- get('game').insertAdjacentHTML('afterbegin',`<div id=intro><strong>Which design do you prefer?</strong>Choose A, B or Tie for 10 pairs. See who made each design at the end. Your votes stay in this tab unless you share them.</div>`);
+ get('game').insertAdjacentHTML('afterbegin',`<div id=intro><strong>Which design do you prefer?</strong>Choose A, B or Tie for 10 pairs. At the end you can optionally submit your votes to the quiz owner.</div>`);
  const originalScore=score;
  score=()=>{
   originalScore();
+  if(location.origin==='https://doctorjdwt.github.io') offerSubmission();
   const results=get('results');
   const report=['Design Picks · 10 pairs',...Array.from(results.querySelectorAll('.legend span'),(node,index)=>`${labels[index]}: ${node.parentElement.querySelector('strong').textContent}`),...Array.from(get('groups').children,row=>`${row.firstElementChild.textContent}: ${row.lastElementChild.textContent}`),'',...answers.map((choice,index)=>{
    const [title,,skill]=pairs[index];
@@ -133,6 +134,28 @@ document.addEventListener('keydown',event=>{
  const action={ArrowLeft:()=>pick(0),ArrowRight:()=>pick(1),ArrowDown:()=>pick(2),Backspace:undo,Escape:()=>inspect(null)}[event.key];
  if(action){event.preventDefault();action()}
 });
+function offerSubmission(){
+ const panel=document.createElement('section');
+ panel.style.marginBottom='16px';
+ panel.innerHTML=`<button>Submit my 10 votes</button><div role=status>Optional. The quiz owner saves your choices, submission time and a random receipt ID. No name or email is requested.</div>`;
+ get('results').querySelector('.legend').after(panel);
+ const button=panel.querySelector('button'),notice=panel.querySelector('div');
+ const votes=answers.map((choice,index)=>choice===2?'T':choice===pairs[index][2]?'S':'D').join('');
+ const id=crypto.randomUUID();
+ button.onclick=async()=>{
+  button.disabled=true;button.textContent='Submitting…';
+  try{
+   const response=await fetch('https://design-picks-ballots.jthorwart1996.workers.dev/v1',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,votes}),
+    credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)
+   });
+   if(response.status!==204)throw Error('Not confirmed');
+   button.textContent='Votes submitted ✓';notice.textContent='Thank you. Your votes were saved.';
+  }catch{
+   button.disabled=false;button.textContent='Retry submission';notice.textContent='Could not confirm receipt. Retrying will not count this ballot twice.';
+  }
+ };
+}
 function score(){
  const groups=new Map();
  const tally=[0,0,0],colors=['var(--left)','var(--right)','var(--soft)'];
