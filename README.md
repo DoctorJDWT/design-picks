@@ -24,7 +24,15 @@ The current questionnaire submits to `/v2`. Older tabs still submit to `/v1` as 
 
 On each page load each workflow appears five times on the left, split two and three across the two categories. Restart keeps the current order. The key is embedded in the page, so avoid reading the source before voting. The private reference library is not included.
 
-## Optional agent workflow
+## Design workflow for any agent
+
+Start with [DESIGN.md](DESIGN.md). No Codex installation is needed. Give your agent this prompt, replacing both paths:
+
+> Read `/path/to/Design-Kit/DESIGN.md` and perform a full design pass on `/path/to/my-project`. Verify the rendered result and report any gaps.
+
+For a public-only review, point to this checkout's `DESIGN.md` instead. For full research, privately transfer and extract `Design-Kit.zip` **outside** any repo, preferably beside this checkout. The extracted `Design-Kit` works by itself. Otherwise set `DESIGN_KIT_ROOT` to that folder or supply its path. No package manager is required for Markdown mode. Keep private data off hosted services. The optional `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and Cursor rule point to the same guide; direct prompting works without discovery. Do not replace existing project instructions.
+
+### Optional legacy Codex installation
 
 `tools/full-design-pass` is a portable orchestration skill, independent of the quiz. Install it alongside the specialist skills listed in its `scripts/preflight.py`. From this checkout in PowerShell:
 

@@ -10,7 +10,7 @@ Use this sequence instead of the interactive design-flow wrapper. Read each name
 ## Scope and readiness
 
 1. Identify the target, journeys, platform, system and allowed edits. Inspect implementation and capture the baseline in an authorized local viewer. Map loading, empty, populated, error, offline and success states where applicable. Do not submit real data or deploy.
-2. Run `python -B -X utf8 scripts/preflight.py` from this skill's directory. Verify the local paths are trusted. Read ui-design-intelligence and the private library's SKILL.md as one workflow, using the resolved library root instead of stale paths. Run `python -B -X utf8 library.py check` there. Confirm local image viewing and product testing are available. On missing prerequisites report partial coverage, never fetch substitutes, and continue only independently authorized work.
+2. Follow the kit's DESIGN.md readiness and fallback instructions. For a standalone skill, run `python -B -X utf8 scripts/preflight.py` from this directory when available. Verify paths are trusted. Read ui-design-intelligence and the library's SKILL.md as one workflow, using the resolved library root. Run `python -B -X utf8 library.py check` there when supported. Confirm local image viewing and product testing are available. Report missing prerequisites and continue only independently authorized work.
 3. Use grill-me and design-brief to establish the user decision, first three reads, constraints, failure costs and acceptance tests. Resolve questions from the product first. Use information-architecture to map navigation, hierarchy, journeys and recovery. Keep working notes private unless project deliverables require files.
 
 ## Research before choosing a direction

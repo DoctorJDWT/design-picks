@@ -1,0 +1,6 @@
+---
+description: Use only for an explicitly requested full design pass, never for controlled comparisons.
+alwaysApply: false
+---
+
+Read the repository's `DESIGN.md` and follow its capability checks and shared workflow.

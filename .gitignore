@@ -1,2 +1,6 @@
 /test.html
 /.wrangler/
+/knowledge/
+/Design-Kit/
+*.pyz
+*Design-Kit*.zip

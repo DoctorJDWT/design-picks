@@ -1,9 +1,21 @@
+import argparse
 import os
 import re
 from pathlib import Path
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Locate local design resources without installing anything.')
+    parser.add_argument('--kit', type=Path, help='Extracted Design-Kit directory')
+    kit = parser.parse_args().kit
+    base = Path(__file__).resolve().parents[3]
+    if kit is None:
+        if (base / 'knowledge').is_dir():
+            kit = base
+        elif os.getenv('DESIGN_KIT_ROOT'):
+            kit = Path(os.environ['DESIGN_KIT_ROOT'])
+        elif (base.parent / 'Design-Kit').is_dir():
+            kit = base.parent / 'Design-Kit'
     skills = Path(os.getenv('CODEX_HOME', Path.home() / '.codex')) / 'skills'
     adjacent = Path(__file__).resolve().parents[2]
     if (adjacent / 'ui-design-intelligence/SKILL.md').is_file():
@@ -14,6 +26,12 @@ def main():
     )
     required = [skills / name / 'SKILL.md' for name in specialists]
     root = os.getenv('UI_DESIGN_INTELLIGENCE_ROOT')
+    if kit is not None:
+        kit = kit.expanduser().resolve()
+        skills = kit / 'knowledge/skills'
+        required = [skills / name / 'SKILL.md' for name in specialists]
+        required.extend([kit / 'DESIGN.md', kit / 'tools/full-design-pass/SKILL.md'])
+        root = str(kit / 'knowledge/UI-Design-Intelligence')
     if not root and required[0].is_file():
         match = re.search(r'Use the library at `([^`]+)`', required[0].read_text(encoding='utf-8'))
         if match:
@@ -30,7 +48,7 @@ def main():
             '../DesignMotionHQ/Catalog.md',
         ))
     else:
-        print('Set UI_DESIGN_INTELLIGENCE_ROOT to the absolute private library path.')
+        print('Private kit unavailable. Use --kit PATH or follow DESIGN.md in project-only mode.')
         root = None
     missing = [path for path in required if not path.is_file()]
     for path in missing:
