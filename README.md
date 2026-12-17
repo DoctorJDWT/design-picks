@@ -24,6 +24,22 @@ The current questionnaire submits to `/v2`. Older tabs still submit to `/v1` as 
 
 On each page load each workflow appears five times on the left, split two and three across the two categories. Restart keeps the current order. The key is embedded in the page, so avoid reading the source before voting. The private reference library is not included.
 
+## Optional agent workflow
+
+`tools/full-design-pass` is a portable orchestration skill, independent of the quiz. Install it alongside the specialist skills listed in its `scripts/preflight.py`. From this checkout in PowerShell:
+
+```powershell
+if (-not $env:CODEX_HOME) { throw 'Set CODEX_HOME first' }
+$target = Join-Path $env:CODEX_HOME 'skills/full-design-pass'
+if (Test-Path $target) { throw 'Skill already installed; review before replacing' }
+Copy-Item -Recurse tools/full-design-pass $target
+python -B -X utf8 "$target/scripts/preflight.py"
+```
+
+Use Python 3.11 with Pillow and an authorized local UI Design Intelligence installation with its sibling source catalog. The installed launcher supplies the library path; set `UI_DESIGN_INTELLIGENCE_ROOT` to override it. The private resources and specialist skills are not distributed here. Keep them outside this repository. A clone alone cannot perform exhaustive research.
+
+In a fresh session in the target project, ask: `Use $full-design-pass on the checkout journey. Implement the changes and verify the rendered result.` For review without changes, specify `audit only`. This workflow is not for the quiz's controlled comparisons.
+
 ## Smoke test
 
 Run `python test.py` and open the generated `test.html` locally. Check the browser console for PASS and 20 decoded images. The test simulates votes and resets; do not run it on an active ballot.

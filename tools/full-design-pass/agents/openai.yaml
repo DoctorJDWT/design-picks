@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Design Pass"
+  short_description: "Design, build, and verify with full library coverage"
+  default_prompt: "Use $full-design-pass to research, implement, and verify this interface."
